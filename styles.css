@@ -481,7 +481,7 @@ h1 span {
 .edu-icon {
   width: 2.35rem;
   height: 2.35rem;
-  border-radius: 50%;
+  border-radius: 8px;
   background: #ffffff;
   border: 1px solid var(--line);
   display: inline-flex;
@@ -489,13 +489,13 @@ h1 span {
   justify-content: center;
   flex-shrink: 0;
   overflow: hidden;
-  padding: 2px;
+  padding: 4px;
 }
 .edu-icon img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 50%;
+  border-radius: 4px;
 }
 .edu-content { min-width: 0; }
 .year {
@@ -520,6 +520,12 @@ h1 span {
   margin: 0;
   font-size: 0.85rem;
   color: var(--muted);
+}
+.education-card .edu-detail {
+  margin-top: 0.35rem;
+  font-size: 0.81rem;
+  color: var(--body);
+  line-height: 1.45;
 }
 
 /* ── Publications ── */
@@ -565,6 +571,15 @@ h1 span {
 .publication-card:hover {
   border-color: var(--accent-border);
   box-shadow: var(--shadow-md);
+}
+.publication-card.pub-card--published {
+  border-left: 3px solid var(--status-pub-fg);
+}
+.publication-card.pub-card--award {
+  border-left: 3px solid var(--accent);
+}
+.publication-card.pub-card--review {
+  border-left: 3px solid var(--status-review-fg);
 }
 .publication-card[hidden] { display: none; }
 .publication-top {
@@ -697,21 +712,21 @@ h1 span {
   top: 0.2rem;
   width: 2rem;
   height: 2rem;
-  border-radius: 50%;
+  border-radius: 8px;
   background: #ffffff;
-  border: 2px solid var(--line);
+  border: 1px solid var(--line);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 2px;
+  padding: 3px;
   z-index: 1;
 }
 .timeline-badge img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 50%;
+  border-radius: 4px;
 }
 .timeline-content {
   padding: 1.1rem 1.25rem;
@@ -719,9 +734,15 @@ h1 span {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.timeline-content:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
 }
 .timeline-content.featured-card {
   border-color: var(--accent-border);
+  border-left: 3px solid var(--accent);
 }
 .timeline-header {
   display: flex;
@@ -807,6 +828,11 @@ h1 span {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.skill-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
 }
 .skill-icon {
   width: 2.1rem;
@@ -855,10 +881,18 @@ h1 span {
 }
 
 /* ── Courses & Languages ── */
-.two-column {
+.courses-block {
+  margin-bottom: 1.5rem;
+}
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.languages-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 0.9rem;
 }
 .subheading {
   margin: 0 0 0.75rem;
@@ -868,10 +902,6 @@ h1 span {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
-}
-.stack-list {
-  display: grid;
-  gap: 0.75rem;
 }
 
 /* ── Footer ── */
@@ -920,7 +950,8 @@ h1 span {
   }
   .education-grid,
   .skills-grid,
-  .two-column {
+  .courses-grid,
+  .languages-grid {
     grid-template-columns: 1fr;
   }
   .nav-brand { display: none; }
