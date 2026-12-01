@@ -813,17 +813,18 @@ h1 span {
   color: var(--accent);
 }
 
-/* ── Skills Bento Grid ── */
+/* ── Skills Masonry Grid ── */
 .skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem;
+  columns: 2;
+  column-gap: 0.9rem;
 }
 .skill-card {
   display: flex;
-  align-items: flex-start;
-  gap: 0.85rem;
+  flex-direction: column;
+  gap: 0.75rem;
   padding: 1.05rem 1.15rem;
+  margin-bottom: 0.9rem;
+  break-inside: avoid;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -833,6 +834,17 @@ h1 span {
 .skill-card:hover {
   border-color: var(--accent-border);
   box-shadow: var(--shadow-md);
+}
+.skill-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.skill-header h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 .skill-icon {
   width: 2.1rem;
@@ -853,13 +865,7 @@ h1 span {
   object-fit: cover;
   border-radius: 8px;
 }
-.skill-content { min-width: 0; flex: 1; }
-.skill-content h3 {
-  margin: 0 0 0.5rem;
-  font-size: 0.94rem;
-  font-weight: 600;
-  color: var(--ink);
-}
+.skill-content { min-width: 0; width: 100%; }
 .skill-content p {
   margin: 0;
   font-size: 0.88rem;
@@ -872,12 +878,15 @@ h1 span {
 }
 .skill-chip {
   font-family: var(--mono);
-  font-size: 0.74rem;
-  padding: 0.16rem 0.5rem;
+  font-size: 0.73rem;
+  line-height: 1.35;
+  padding: 0.22rem 0.5rem;
   border-radius: 5px;
   background: var(--surface-2);
   border: 1px solid var(--line);
   color: var(--body);
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 /* ── Courses & Languages ── */
@@ -949,10 +958,31 @@ h1 span {
     width: 6.5rem;
   }
   .education-grid,
-  .skills-grid,
   .courses-grid,
   .languages-grid {
     grid-template-columns: 1fr;
+  }
+  .skills-grid {
+    columns: 1;
+  }
+  .timeline,
+  .exp-toggle-wrap {
+    padding-left: 2.15rem;
+  }
+  .timeline::before {
+    left: 0.85rem;
+  }
+  .timeline-badge {
+    left: -2.15rem;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .timeline-content {
+    padding: 0.95rem 1rem;
+  }
+  .nav-links a {
+    padding: 0.35rem 0.52rem;
+    font-size: 0.8rem;
   }
   .nav-brand { display: none; }
 }
