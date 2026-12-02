@@ -8,6 +8,7 @@
   <meta property="og:title" content="Malek Camilo | CV">
   <meta property="og:description" content="Ciencia de datos e IA · Docente · DBA Oracle">
   <title>Malek Camilo | CV</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231e426e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='600' fill='%23ffffff'%3EMC%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles.css?v=6">
@@ -229,6 +230,15 @@
       const updateDOM = () => {
         document.title = doc.title;
         document.documentElement.lang = doc.documentElement.lang;
+        const skipLink = document.querySelector('.skip-link');
+        const nextSkip = doc.querySelector('.skip-link');
+        if (skipLink && nextSkip) skipLink.textContent = nextSkip.textContent;
+        const nav = document.querySelector('.site-nav');
+        const nextNav = doc.querySelector('.site-nav');
+        if (nav && nextNav) nav.setAttribute('aria-label', nextNav.getAttribute('aria-label') || '');
+        const portraitImg = document.querySelector('.portrait img');
+        const nextPortraitImg = doc.querySelector('.portrait img');
+        if (portraitImg && nextPortraitImg) portraitImg.alt = nextPortraitImg.alt;
         document.querySelector('.nav-inner').innerHTML = doc.querySelector('.nav-inner').innerHTML;
         document.querySelector('.hero-copy').innerHTML = doc.querySelector('.hero-copy').innerHTML;
         document.querySelector('main').innerHTML = doc.querySelector('main').innerHTML;
@@ -237,18 +247,7 @@
           window.history.pushState({}, '', url);
         }
         currentPath = window.location.pathname;
-        let scrollTicking = false;
-    window.addEventListener('scroll', () => {
-      if (!scrollTicking) {
-        window.requestAnimationFrame(() => {
-          updateScrollProgress();
-          scrollTicking = false;
-        });
-        scrollTicking = true;
-      }
-    }, { passive: true });
-
-    initInteractions();
+        initInteractions();
       };
 
       if (document.startViewTransition) {

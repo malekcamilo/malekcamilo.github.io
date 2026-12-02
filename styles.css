@@ -1006,6 +1006,11 @@ h1 span {
   .experience-card {
     padding: 1rem 1.05rem;
   }
+  .nav-links {
+    padding-inline: 6px;
+    mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
+  }
   .nav-links a {
     padding: 0.35rem 0.52rem;
     font-size: 0.8rem;
