@@ -447,7 +447,6 @@ h1 span {
   box-shadow: var(--shadow-sm);
 }
 .profile-copy p {
-  max-width: 72ch;
   margin-bottom: 0.75rem;
   color: var(--body);
 }
