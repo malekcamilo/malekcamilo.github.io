@@ -625,30 +625,6 @@ h1 span {
   background: var(--status-award-bg);
   color: var(--status-award-fg);
 }
-.bibtex-copy {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  padding: 0.22rem 0.55rem;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  color: var(--body);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.bibtex-copy:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.bibtex-copy.copied {
-  border-color: var(--status-pub-fg);
-  color: var(--status-pub-fg);
-  background: var(--status-pub-bg);
-}
 .publication-card h3 {
   margin: 0 0 0.35rem;
   font-size: 1.02rem;
@@ -1041,7 +1017,7 @@ h1 span {
 
 /* ── Print ── */
 @media print {
-  .site-nav, .hero-actions, .pub-filters, .bibtex-copy, .exp-chevron, .back-top {
+  .site-nav, .hero-actions, .pub-filters, .exp-chevron, .back-top {
     display: none !important;
   }
   .exp-body[hidden],
